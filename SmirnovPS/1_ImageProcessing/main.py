@@ -59,11 +59,13 @@ def main():
     parser.add_argument("--dust_amount", type = int, default = 110, 
                         help = "Dust amount for DamageFilter")
     
-    parser.add_argument("--intensity", type = float, default = 1.5, 
-                        help = "Intensity for NeonFilter")
-    parser.add_argument("--neon_brightness", type = float, default = 1.0,
-                        help = "Brightness for NeonFilter")
-    
+    parser.add_argument("--thickness", type = float, default = 2,
+                        help = "Thickness for NeonFilter")
+    parser.add_argument("--outline_intensity", type = int, default = 255,
+                        help = "Outline intensity for NeonFilter")
+    parser.add_argument("--glow_radius", type = int, default = 12,
+                        help = "Glow radius for NeonFilter")
+
     args = parser.parse_args()
     
     image = cv2.imdecode(np.fromfile(args.input, dtype=np.uint8), cv2.IMREAD_COLOR)
@@ -94,7 +96,7 @@ def main():
         image_filter = DamageFilter(args.grain, args.scratch_amount, args.dust_amount)
         
     elif args.filter == "neon":
-        image_filter = NeonFilter(args.intensity, args.neon_brightness)
+        image_filter = NeonFilter(args.thickness, args.outline_intensity, args.glow_radius)
         
     result = image_filter.apply_filter(image)
     
